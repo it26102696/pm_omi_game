@@ -1,9 +1,10 @@
 #ifndef DECK_H
 #define DECK_H
-typedef struct{
-	int rank;
-	int suit;
-}Card;
-void initializeDeck(Card deck[]);
+
+void createDeck (int deck[]);
+int getSuit(int card);
+int getRank(int card);
+void sortHand(int p);
+void removeCard(int p, int pos);
 #endif
 
