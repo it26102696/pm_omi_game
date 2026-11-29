@@ -1,22 +1,36 @@
 #include <stdio.h>
 #include "trump.h"
+#include "deck.h"
+#include "game.h"
+#include "human.h"
+#include "display_card.h"
 
-int selectTrump(int player) {
-    int trump;
+int chooseTrump(int p)
+{
+    int i, s, best; //s =suit
+    int points[4] = {0, 0, 0, 0};
 
-    printf("\nPlayer %d, select Trump:\n", player);
-    printf("0 = Clubs\n");
-    printf("1 = Diamonds\n");
-    printf("2 = Hearts\n");
-    printf("3 = Spades\n");
-
-    printf("Enter your choice: ");
-    scanf("%d", &trump);
-
-    while (trump < 0 || trump > 3) {
-        printf("Invalid choice. Select again: ");
-        scanf("%d", &trump);
+    if (p == 0) {
+        printf("\nYou choose the trump. Your first 4 cards:\n");
+        showHand(0);
+        printf("  1) C   2) D   3) H   4) S\n");
+        /* you type 1 to 4, but the suit numbers in the program are 0 to 3 */
+        return readNumber("Choose trump (1-4): ", 1, 4) - 1;
     }
 
-    return trump;
+    /* computer: count cards of each suit, Queen, King and Ace give extra points */
+    for (i = 0; i < cardsLeft[p]; i++) {
+        s = getSuit(hands[p][i]);
+        points[s] = points[s] + 2;
+        if (getRank(hands[p][i]) >= 12)
+            points[s] = points[s] + 1;
+    }
+
+    best = 0;
+    for (s = 1; s < 4; s++) {
+        if (points[s] > points[best])
+            best = s;
+    }
+    return best;
 }
+
