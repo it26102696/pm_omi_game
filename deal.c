@@ -1,23 +1,41 @@
 #include "deal.h"
-void distributeInitialCards(Card deck[], Card players[4] [8]) {
-	int index = 0;
-	for (int card = 0; card < 4; card++)
-	{
-		for (int player = 0; player < 4; player++)
-		{
-			players[player][card] = deck[index];
-			index++;
-		}
-	}
+#include "deck.h"
+#include "game.h"
+
+void dealFirstFour(int deck[])
+{
+    int p, k, pos = 0; //p=player,k=loop counter,pos=position
+
+    for (p = 0; p < 4; p++)
+        cardsLeft[p] = 0;
+    tricksWon[0] = 0;
+    tricksWon[1] = 0;
+
+    for (k = 0; k < 4; k++) {
+        for (p = 0; p < 4; p++) {
+            hands[p][cardsLeft[p]] = deck[pos];
+            cardsLeft[p]++;
+            pos++;
+        }
+    }
+
+    for (p = 0; p < 4; p++)
+        sortHand(p);
 }
-void distributeRemainingCards(Card deck[],Card players[4][8]){
-	int index = 16;
-	for (int card = 4; card <8; card++)
-	{
-		for (int player = 0; player <4; player++) {
-			players[player][card] = deck[index];
-			index++;
-		}
-	}
+
+void dealLastFour(int deck[])
+{
+    int p, k, pos = 16;
+
+    for (k = 0; k < 4; k++) {
+        for (p = 0; p < 4; p++) {
+            hands[p][cardsLeft[p]] = deck[pos];
+            cardsLeft[p]++;
+            pos++;
+        }
+    }
+
+    for (p = 0; p < 4; p++)
+        sortHand(p);
 }
 
