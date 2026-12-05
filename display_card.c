@@ -4,7 +4,7 @@
 #include "game.h"
 
 /* suitLetters 0 = C (Clubs), 1 = D (Diamonds), 2 = H (Hearts), 3 = S (Spades) */
-char *suitLetters[4] = {"C", "D", "H", "S"};
+char *suitNames[4] = {"Clubs", "Diamonds", "Hearts", "Spades"};
 
 /* rankSymbols[7] = "7" ... rankSymbols[10] = "10", then J, Q, K, A
    (the first 7 places are not used, because the lowest rank is 7) */
@@ -20,7 +20,7 @@ char *playerName(int p)
 
 void showCard(int card)
 {
-    printf("%s%s", rankSymbols[getRank(card)], suitLetters[getSuit(card)]);
+    printf("%s of %s", rankSymbols[getRank(card)], suitLetters[getSuit(card)]);
 }
 
 void showHand(int p)

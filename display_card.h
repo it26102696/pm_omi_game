@@ -1,7 +1,7 @@
 #ifndef DISPLAY_CARD_H
 #define DISPLAY_CARD_H
 
-extern char *suitLetters[4];
+extern char *suitNames[4];
 extern char *rankSymbols[15];
 
 char *playerName(int p);

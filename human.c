@@ -30,7 +30,7 @@ int humanPlay(int leadSuit)
     int i, choice;
     char prompt[50];
 
-    printf("\nTrump is %s\n", suitLetters[trump]);
+    printf("\nTrump is %s\n", suitNames[trump]);
 
     if (tableCount > 0) {
         printf("Cards on the table:\n");
@@ -50,7 +50,7 @@ int humanPlay(int leadSuit)
         choice = readNumber(prompt, 1, cardsLeft[0]) - 1;
         if (isLegal(0, choice, leadSuit))
             return choice;
-        printf("You must follow suit! Play a card of suit %s.\n", suitLetters[leadSuit]);
+        printf("You must follow suit! Play a card of suit %s.\n", suitNames[leadSuit]);
     }
 }
 

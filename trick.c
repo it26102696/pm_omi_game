@@ -84,7 +84,7 @@ int playTrick(int leader)
         showCard(card);
         printf("\n");
 
-        sprintf(msg, "%s played %s%s", playerName(p),
+        sprintf(msg, "%s played %s of %s", playerName(p),
                 rankSymbols[getRank(card)], suitLetters[getSuit(card)]);
         writeLog(msg);
     }

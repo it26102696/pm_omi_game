@@ -44,8 +44,8 @@ void playHand(void)
     /* the player after the dealer chooses trump */
     trumpCaller = (dealer + 1) % 4;
     trump = chooseTrump(trumpCaller);
-    printf("\n%s chose %s as trump\n", playerName(trumpCaller), suitLetters[trump]);
-    sprintf(msg, "%s chose %s as trump", playerName(trumpCaller), suitLetters[trump]);
+    printf("\n%s chose %s as trump\n", playerName(trumpCaller), suitNames[trump]);
+    sprintf(msg, "%s chose %s as trump", playerName(trumpCaller), suitNames[trump]);
     writeLog(msg);
 
     /* last 4 cards each */
