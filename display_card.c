@@ -20,7 +20,7 @@ char *playerName(int p)
 
 void showCard(int card)
 {
-    printf("%s of %s", rankSymbols[getRank(card)], suitLetters[getSuit(card)]);
+    printf("%s of %s", rankSymbols[getRank(card)], suitNames[getSuit(card)]);
 }
 
 void showHand(int p)
